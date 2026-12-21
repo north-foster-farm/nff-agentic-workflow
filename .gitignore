@@ -1,0 +1,12 @@
+.ignored/
+CLAUDE.local.md
+node_modules/
+.DS_Store
+
+# The bullpen's working files on the Mac: one brief for each dispatch,
+# and the heavy-run queue's state.
+bullpen/roles/
+bullpen/retired/
+bullpen/busy
+bullpen/.heavy.queue/
+*.bak*

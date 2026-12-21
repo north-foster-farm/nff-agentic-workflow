@@ -1,0 +1,10 @@
+{
+  "name": "nff-agentic-workflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bin/build.mjs",
+    "check": "node bin/build.mjs --check",
+    "test": "node --test"
+  }
+}

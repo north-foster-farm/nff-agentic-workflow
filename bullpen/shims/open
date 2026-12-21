@@ -1,0 +1,23 @@
+#!/bin/bash
+# The bullpen's `open` (James, 2026-10-24: agents' tabs kept landing in
+# his Firefox). Every agent's PATH starts with this folder, and BROWSER
+# and GH_BROWSER point here, so a tool that opens a page on its own (a
+# CLI's login, `gh --web`, a script's webbrowser call) lands here too.
+# It passes only the agents' own Firefox (a profile under
+# .ignored/firefox-agents/, with -no-remote); everything else is refused
+# and logged to ~/Code/nff/.ignored/browser-blocks.log.
+
+log="$HOME/Code/nff/.ignored/browser-blocks.log"
+args="$*"
+
+if [[ "$args" == *"-no-remote"* && "$args" == *"-profile"* \
+  && "$args" == *"/Code/nff/.ignored/firefox-agents/"* ]]; then
+  exec /usr/bin/open "$@"
+fi
+
+parent=$(ps -o command= -p "$PPID" 2>/dev/null | cut -c1-160)
+printf '%s cwd=%s parent=%s args=%s\n' "$(date '+%F %T')" "$PWD" \
+  "$parent" "$args" >> "$log"
+echo "open refused (bullpen rule, James): agents never open anything on" \
+  "James's desktop. Use your agents' Firefox profile; see common.md." >&2
+exit 1

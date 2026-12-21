@@ -27,16 +27,20 @@
 
 ## What lands without asking
 
-- A pull request that is ready lands on the branch that takes
-  reviewed work, and the staging site follows, without asking James
-  for each one (James, 2026-12-21). Say what landed afterward.
-  The project's release document says when staging moves, and
-  this rule sets no hold on it.
-- Ready means a reviewer's go, checks green on a branch rebased onto
-  its target, and nothing in it waiting on James.
-- These wait on James: production, customer wording or a screen he
-  has not signed off, a change to CI, secrets or permissions, and a
-  question the pull request asks him.
+- Finished work, reviewed and with its checks green on a branch
+  rebased onto its target, lands at once on the branch that takes
+  reviewed work, without asking James for each one (James,
+  2026-12-21). A question for him or an approval of his still open
+  does not hold it: those are settled before or after. Say what
+  landed afterward.
+- The staging site follows. It may hold work James has not reviewed,
+  since it is where he reviews, a screen or wording above all. The
+  project's release document says when staging moves, and this rule
+  sets no hold on it.
+- Nothing with an open question or an unapproved item reaches
+  production.
+- A change to CI, secrets or permissions waits for James before it
+  lands.
 
 ## Issues
 

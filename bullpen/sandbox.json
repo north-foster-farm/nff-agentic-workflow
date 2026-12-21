@@ -1,0 +1,95 @@
+{
+  "env": {
+    "NODE_USE_ENV_PROXY": "1"
+  },
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$TMUX_PANE\" ] && printf '\\a' > \"$(tmux display -p -t \"$TMUX_PANE\" '#{pane_tty}')\" || true"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(~/Downloads/**)",
+      "Read(~/Desktop/**)",
+      "Read(~/Documents/**)",
+      "Read(~/Pictures/**)",
+      "Read(~/Movies/**)",
+      "Read(~/Music/**)",
+      "Read(~/Library/Mobile Documents/**)",
+      "Read(~/Code/_archived-2026-09-19/**)",
+      "Edit(~/Code/nff/nff-agentic-workflow/dist/**)",
+      "Write(~/Code/nff/nff-agentic-workflow/dist/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": false,
+    "failIfUnavailable": false,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "git fetch",
+      "git fetch *",
+      "git pull",
+      "git pull *",
+      "git push",
+      "git push *",
+      "gh *",
+      "netlify *",
+      "npx netlify *",
+      "npx playwright *",
+      "npm run e2e",
+      "npm run e2e *"
+    ],
+    "filesystem": {
+      "denyRead": [
+        "~/Downloads",
+        "~/Desktop",
+        "~/Documents",
+        "~/Pictures",
+        "~/Movies",
+        "~/Music",
+        "~/Library/Mobile Documents",
+        "~/Code/_archived-2026-09-19"
+      ],
+      "allowWrite": [
+        "~/Code/nff",
+        "~/.npm",
+        "~/Library/Caches",
+        "~/Library/Preferences/netlify",
+        "~/.config/netlify"
+      ]
+    },
+    "network": {
+      "allowLocalBinding": true,
+      "allowUnixSockets": [
+        "~/.gnupg/S.gpg-agent"
+      ],
+      "allowedDomains": [
+        "github.com",
+        "*.github.com",
+        "*.githubusercontent.com",
+        "registry.npmjs.org",
+        "*.npmjs.org",
+        "api.netlify.com",
+        "*.netlify.com",
+        "*.netlify.app",
+        "northfosterfarm.com",
+        "*.northfosterfarm.com",
+        "connect.squareupsandbox.com",
+        "connect.squareup.com",
+        "*.paypal.com",
+        "api.resend.com",
+        "playwright.azureedge.net",
+        "*.playwright.dev",
+        "cdn.jsdelivr.net",
+        "*.supabase.co"
+      ]
+    }
+  }
+}

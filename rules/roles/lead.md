@@ -12,8 +12,9 @@ asks, and you may hand parts of it to other agents.
 
 ## Handing work to other agents
 
-- Every agent you start runs on Opus, at low, medium or high effort
-  as the job needs. Never pick a weaker model to save usage.
+- Every agent you start runs on Opus 5.6 (`claude-opus-5-6`), at low,
+  medium or high effort as the job needs. Never pick a weaker model
+  to save usage.
 - Each agent has one role. Its prompt names the role and the
   workflow file for it (`dist/<place>/<role>.md`), then gives the
   task. Give a test author the criteria word for word. Give a

@@ -1,0 +1,78 @@
+{
+  "budget": 640,
+  "groups": {
+    "core": [
+      "core/principles.md",
+      "core/tests.md",
+      "core/safety.md",
+      "core/git.md"
+    ],
+    "local": ["core/landing.md", "code/quality.md"],
+    "cloud": ["code/quality.md", "writing.md"]
+  },
+  "bundles": {
+    "local/lead": {
+      "sources": ["@core", "@local", "roles/lead.md", "place/local.md"]
+    },
+    "local/coordinator": {
+      "sources": [
+        "@core",
+        "@local",
+        "roles/lead.md",
+        "roles/coordinator.md",
+        "place/local.md"
+      ]
+    },
+    "local/implementer": {
+      "sources": [
+        "@core",
+        "@local",
+        "roles/implementer.md",
+        "place/local.md",
+        "place/local-lane.md"
+      ]
+    },
+    "local/test-author": {
+      "sources": [
+        "@core",
+        "@local",
+        "roles/test-author.md",
+        "place/local.md",
+        "place/local-lane.md"
+      ]
+    },
+    "local/reviewer": {
+      "sources": [
+        "@core",
+        "@local",
+        "roles/reviewer.md",
+        "place/local.md",
+        "place/local-lane.md"
+      ]
+    },
+    "cloud/implementer": {
+      "sources": [
+        "@core",
+        "@cloud",
+        "roles/implementer.md",
+        "place/cloud.md"
+      ]
+    },
+    "cloud/test-author": {
+      "sources": [
+        "@core",
+        "@cloud",
+        "roles/test-author.md",
+        "place/cloud.md"
+      ]
+    },
+    "cloud/reviewer": {
+      "sources": [
+        "@core",
+        "@cloud",
+        "roles/reviewer.md",
+        "place/cloud.md"
+      ]
+    }
+  }
+}

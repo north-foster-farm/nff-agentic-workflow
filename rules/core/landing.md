@@ -25,6 +25,17 @@
   its release process. Only the agent it names moves a shared
   branch.
 
+## What lands without asking
+
+- A pull request that is ready lands on the branch that takes
+  reviewed work, and the staging site follows, without asking James
+  for each one (James, 2026-12-21). Say what landed afterward.
+- Ready means a reviewer's go, checks green on a branch rebased onto
+  its target, and nothing in it waiting on James.
+- These wait on James: production, customer wording or a screen he
+  has not signed off, a change to CI, secrets or permissions, and a
+  question the pull request asks him.
+
 ## Issues
 
 - Every to-do, bug and follow-up is an issue in the repository it

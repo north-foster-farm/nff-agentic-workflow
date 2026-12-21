@@ -358,7 +358,12 @@ exception steps below.
 
 - New code meets every rule.
 - A modified file meets every rule, the whole file, not only the
-  lines touched.
+  lines touched. In a file already over a limit, the first move is
+  to extract the touched part to a new file that meets every rule,
+  leaving a reference behind. The old file waits for its own split.
+- Reader-facing text (copy, labels, messages) lives in a data object
+  or data file and is passed in, never as a literal in template or
+  rendering code, for the reason magic numbers are banned.
 - A warning that is easy to fix is fixed when seen.
 - Code waiting for a rewrite or a port gets no exemption.
 - A fix made for a rule changes how the code is written, never what
@@ -395,8 +400,9 @@ A rule is broken, or a default limit overridden, only when the other
 options are exhausted and a second, independent agent agrees. The
 model is Sandi Metz's: break a rule when you can convince your pair.
 This covers every rule here and every linter or gate a project runs,
-the stall valve included (holding only the modified lines of a file
-when the whole-file rule stalls the work).
+extraction and text as data where either makes no sense in a change,
+and the stall valve (holding only a file's modified lines) only
+where extraction cannot be done in that change.
 
 1. **Try to comply,** more than one way.
 2. **Write the case:** the rule, the file and lines, each option

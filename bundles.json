@@ -1,5 +1,5 @@
 {
-  "budget": 640,
+  "budget": 660,
   "groups": {
     "core": [
       "core/principles.md",
@@ -15,7 +15,6 @@
       "sources": ["@core", "@local", "roles/lead.md", "place/local.md"]
     },
     "local/coordinator": {
-      "budget": 650,
       "sources": [
         "@core",
         "@local",

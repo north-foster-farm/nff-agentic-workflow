@@ -308,6 +308,23 @@ the project's check on each replayed commit before pushing.
   its release process. Only the agent it names moves a shared
   branch.
 
+## What lands without asking
+
+- Finished work, reviewed and with its checks green on a branch
+  rebased onto its target, lands at once on the branch that takes
+  reviewed work, without asking James for each one (James,
+  2026-12-21). A question for him or an approval of his still open
+  does not hold it: those are settled before or after. Say what
+  landed afterward.
+- The staging site follows. It may hold work James has not reviewed,
+  since it is where he reviews, a screen or wording above all. The
+  project's release document says when staging moves, and this rule
+  sets no hold on it.
+- Nothing with an open question or an unapproved item reaches
+  production.
+- A change to CI, secrets or permissions waits for James before it
+  lands.
+
 ## Issues
 
 - Every to-do, bug and follow-up is an issue in the repository it
